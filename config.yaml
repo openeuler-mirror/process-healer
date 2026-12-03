@@ -11,15 +11,15 @@ processes:
 
   # - name: "simple_counter"
   #   enabled: true
-  #   command: "/home/lxq/ospp/simple_test_process/target/debug/simple_test_process"
+  #   command: "/usr/local/bin/simple_test_process"
   #   args: []
   #   run_as_root: false
-  #   run_as_user: "lxq"
+  #   run_as_user: "youruser" # 如果非 root，则以某个用户的身份重启
   #   monitor:
   #     type: "pid" # 使用 PID 文件进行监控
-      
-  #     pid_file_path: "/var/run/healer/simple_counter.pid" 
-      
+
+  #     pid_file_path: "/var/run/healer/simple_counter.pid"
+
   #     interval_secs: 3
 
   #   # 恢复/重启策略配置
@@ -28,14 +28,15 @@ processes:
   #     retries: 3 # 60秒内最多重试3次
   #     retry_window_secs: 60
   #     cooldown_secs: 180 # 如果发生熔断，冷却3分钟
-  
+
+  # 以下为示例条目，路径和用户请按实际环境修改后启用（enabled: true）
   - name: "simple_test_process"
-    enabled: true
-    command: "/home/lxq/ospp/simple_test_process/target/debug/simple_test_process"
+    enabled: false
+    command: "/usr/local/bin/simple_test_process"
     #ebpf由于每次重启后的pid都是变化的，所以检测是否是被监测进程需要依靠于进程名作为监测主键，默认名字是应用名，后续扩展
     args: []
     run_as_root: false
-    run_as_user: "lxq"
+    # run_as_user: "youruser" # 如果非 root，则以某个用户的身份重启
     monitor:
       type: "ebpf"
     recovery:
@@ -51,11 +52,11 @@ processes:
         on_failure: "abort"
 
   - name: "simple_net_process"
-    enabled: true
-    command: "/home/lxq/anaconda3/bin/python"
-    args: ["/home/lxq/ospp/net-simple-test/main.py"]
+    enabled: false
+    command: "/usr/bin/python3"
+    args: ["/opt/healer-demo/net-simple-test/main.py"]
     run_as_root: false
-    run_as_user: "lxq"
+    # run_as_user: "youruser" # 如果非 root，则以某个用户的身份重启
     monitor:
       type: "network"
       target_url: "http://127.0.0.1:8080/health"
