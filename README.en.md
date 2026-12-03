@@ -16,8 +16,8 @@ The following walkthrough uses the sample process `simple_test_process` from thi
 
 1. Clone the code and build the required binaries:
   ```bash
-  git clone https://gitee.com/you/repo-url.git
-  cd healer-process
+  git clone https://atomgit.com/openeuler/process-healer.git
+  cd process-healer
   cargo build -p healer -p simple_test_process
   ```
 

@@ -14,8 +14,8 @@ A high-performance daemon leveraging eBPF for reliable, low-overhead monitoring 
 
 1. 获取代码并编译所需二进制：
   ```bash
-  git clone https://gitee.com/你/仓库地址.git
-  cd healer-process
+  git clone https://atomgit.com/openeuler/process-healer.git
+  cd process-healer
   cargo build -p healer -p simple_test_process
   ```
 
@@ -140,7 +140,7 @@ sudo rpm -e healer
     enabled: true #启用开关
     command: "/home/lxq/ospp/simple_test_process/target/debug/simple_test_process" #恢复命令，在无pid文件时作为进程的主键来识别
     args: [] #恢复命令的参数
-    run_as_root: false #进程是否已root进行恢复重启
+    run_as_root: false #进程是否以root进行恢复重启
     run_as_user: "lxq" #如果非root，则以某个用户的身份重启
     monitor:
       type: "pid" # 使用 PID 文件进行监控
@@ -153,7 +153,7 @@ sudo rpm -e healer
       retry_window_secs: 60
       cooldown_secs: 180 # 如果发生熔断，冷却3分钟（180秒）
 ```
-配置文件支持热加载，可以给守护进程发送信号sigup来实现更新。
+配置文件支持热加载，可以给守护进程发送信号 SIGHUP 来实现更新。
 
 ### 命令行参数
 healer 守护进程支持以下命令行参数：
@@ -364,6 +364,6 @@ Monitors → broadcast → ProcessHealer（执行恢复 / 熔断）。
 
 ## 未来计划（未实现）
 以下能力仍处于设计阶段，当前仓库不含对应代码，仅作为路线参考：
-- 依赖关系自动发现与建模（系统d unit / 命令行启发式 / 配置融合）。
+- 依赖关系自动发现与建模（systemd unit / 命令行启发式 / 配置融合）。
 - 延迟 / 条件性恢复（等待关键依赖 ready 后再放行重启）。
 - eBPF 深度扩展（在现有退出事件基础上继续增加退出原因、异常 syscall / 资源异常 统计等更细粒度信号）。
