@@ -367,3 +367,10 @@ Monitors → broadcast → ProcessHealer（执行恢复 / 熔断）。
 - 依赖关系自动发现与建模（系统d unit / 命令行启发式 / 配置融合）。
 - 延迟 / 条件性恢复（等待关键依赖 ready 后再放行重启）。
 - eBPF 深度扩展（在现有退出事件基础上继续增加退出原因、异常 syscall / 资源异常 统计等更细粒度信号）。
+
+## 参与贡献
+
+1. Fork 本仓库
+2. 新建 Feat_xxx 分支
+3. 提交代码
+4. 新建 Pull Request
