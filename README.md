@@ -1,4 +1,6 @@
 # process-healer
+
+简体中文 | [English](README.en.md)
 ## 介绍
 A high-performance daemon leveraging eBPF for reliable, low-overhead monitoring and automatic recovery of critical processes to ensure service continuity.
 
